@@ -1,65 +1,73 @@
-# GCC Macroeconomic Analysis (2015–2024): End-to-End Data Analytics Portfolio
+# GCC Macroeconomic Analysis (2015–2024)
 
-An end-to-end data analytics project analyzing 10 years (2015–2024) of macroeconomic indicators—**GDP, GDP Growth, and Inflation**—across all six Gulf Cooperation Council (GCC) nations (**Kuwait, Saudi Arabia, UAE, Qatar, Bahrain, and Oman**), with a dedicated spotlight on **Kuwait's** business cycles and post-pandemic recovery.
+An end-to-end data analytics project examining 10 years (2015–2024) of GDP, GDP growth, and inflation across all six GCC countries (**Kuwait, Saudi Arabia, UAE, Qatar, Bahrain, and Oman**), with a focus on **Kuwait's** economic trends and regional benchmarks.
 
 ---
 
-## Project Architecture & Tools Used
+## Tools & Workflow
 
-| Phase | Tool | Key Deliverables |
+| Step | Tool | What I Did |
 | :--- | :--- | :--- |
-| **1. Data Preparation** | **Microsoft Excel** | Standardized multi-country datasets (`GDP.csv`, `GDP Growth.csv`, `Inflation.csv`) into a unified 60-record master dataset (`gcc_data.csv`). |
-| **2. Interactive Visualization** | **Power BI** | Designed an executive dashboard (`GCC Economies Dashboard.pbix` / `.pdf`) featuring KPI cards, trend lines, regional comparisons, and dynamic country slicers. |
-| **3. Relational Querying** | **MySQL** | Created a relational database (`gcc_project`) and authored 9 analytical SQL queries (`gcc_economic_analysis.sql`) using joins, subqueries, window functions, and conditional logic (`CASE WHEN`). |
+| **1. Data Cleaning** | **Excel** | Combined and standardized raw country datasets (`GDP.csv`, `GDP Growth.csv`, `Inflation.csv`) into a 60-row master dataset (`gcc_data.csv`). |
+| **2. Dashboard** | **Power BI** | Built a Kuwait-focused interactive dashboard ([PDF version](GCC%20Economies%20Dashboard.pdf) \| `GCC Economies Dashboard.pbix`) tracking GDP, growth, and inflation alongside GCC rankings. |
+| **3. SQL Analysis** | **MySQL** | Loaded the dataset into a MySQL database (`gcc_project`) and wrote 9 queries (`gcc_economic_analysis.sql`) using joins, subqueries, window functions, and `CASE WHEN` statements. |
 
 ---
 
-## Key Macroeconomic Insights
+## Key Findings
 
-* **Regional Growth Leaders:** Between 2015 and 2024, **Saudi Arabia** achieved the highest decade GDP expansion at **80.86%** (\$693.41B to \$1,254.14B), followed by **Bahrain (45.16%)** and the **UAE (44.60%)**.
-* **Kuwait's Decade Trajectory:** Kuwait's economy expanded by **40.42%** over the 10-year period (\$114.59B in 2015 to \$160.90B in 2024), marked by strong post-pandemic rebound momentum in 2022 (**6.76%** GDP growth) following the 2020 contraction (**-4.82%**).
-* **Regional Benchmarking:** Benchmarked Kuwait's annual growth rates against the 6-nation GCC average to isolate years of domestic outperformance and oil-price contractions.
+* **Kuwait's Growth (2015–2024):** Kuwait's GDP grew **40.42%** over the decade (\$114.59B to \$160.90B), dropping **-4.82%** during the 2020 pandemic before rebounding **6.76%** in 2022.
+* **Regional Comparison:** **Saudi Arabia** led the GCC with **80.86%** total GDP expansion (\$693.41B to \$1,254.14B), followed by **Bahrain (45.16%)** and the **UAE (44.60%)**. Kuwait ranked 4th largest by 2024.
+* **Inflation Trends:** Kuwait's inflation peaked at **3.98%** in 2022 before easing in 2023–2024.
 
 ---
 
-## Featured SQL Analysis & Output
+## Power BI Dashboard
+
+![Kuwait Power BI Dashboard](Screenshots/power_bi_dashboard.png)
+
+* View the exported report: [GCC Economies Dashboard.pdf](GCC%20Economies%20Dashboard.pdf) (or download `GCC Economies Dashboard.pbix` to use the interactive slicers).
+
+---
+
+## SQL Queries & Outputs
 
 ### 1. Kuwait Economic Cycle Classification (`CASE WHEN`)
-Categorized Kuwait's annual performance into distinct business cycles (`Contraction`, `Moderate Growth`, and `Strong Expansion`) to pinpoint oil-price and pandemic shocks.
+Classified each year of Kuwait's performance into `Contraction`, `Moderate Growth`, or `Strong Expansion`.
 
 ![Kuwait Economic Cycle Query](Screenshots/Query%204_kuwait_cycles.png)
 
-### 2. Kuwait vs. GCC Regional Growth Benchmark (`JOIN` & Subqueries)
-Benchmarked Kuwait's annual GDP growth against the regional GCC average to isolate years of outperformance and contraction.
+### 2. Kuwait vs. GCC Regional Average (`JOIN` & Subquery)
+Compared Kuwait's annual GDP growth against the 6-country GCC average.
 
 ![Kuwait vs GCC Benchmark Query](Screenshots/Query%206_kuwait_vs_gcc.png)
 
 ### 3. 10-Year GCC GDP Expansion (2015 vs. 2024)
-Quantified total decade growth across all six member states using conditional aggregation.
+Calculated total percentage growth across all six member states over the decade.
 
 ![Decade Growth Trajectory Query](Screenshots/Query%209_decade_growth.png)
 
 ---
 
-## Repository Structure
+## Files in This Repository
 
 ```text
 GCC-Macroeconomic-Analysis/
-├── GDP.csv                           # Raw GDP dataset
-├── GDP Growth.csv                    # Raw GDP growth dataset
-├── Inflation.csv                     # Raw inflation dataset
+├── GDP.csv                           # Raw GDP data
+├── GDP Growth.csv                    # Raw GDP growth data
+├── Inflation.csv                     # Raw inflation data
 ├── gcc_data.csv                      # Cleaned master dataset (6 countries x 10 years)
-├── GCC Economies Dashboard.pbix      # Interactive Power BI report
-├── GCC Economies Dashboard.pdf       # Exported PDF dashboard report
+├── GCC Economies Dashboard.pbix      # Power BI dashboard file
+├── GCC Economies Dashboard.pdf       # Exported PDF dashboard
 ├── gcc_economic_analysis.sql         # 9 analytical MySQL queries
-├── Screenshots/                      # SQL query outputs
+├── Screenshots/                      # Dashboard and SQL query screenshots
 └── README.md
 ```
 
 ---
 
-## How to Run the SQL Analysis
+## How to Run the SQL Queries
 1. Create a database named `gcc_project` in MySQL Workbench.
 2. Import `gcc_data.csv` into a table named `gcc_data`.
-3. Open and execute `gcc_economic_analysis.sql` to reproduce all 9 analytical views.
+3. Open and run `gcc_economic_analysis.sql`.
 
